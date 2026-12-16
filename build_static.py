@@ -194,6 +194,10 @@ def main() -> None:
         shutil.rmtree(out)
     shutil.copytree(ROOT / "static", out / "static")
     (out / "static" / "index.html").unlink()
+    # public/ копіюється в корінь сайту як є (файл підтвердження Google Search Console тощо)
+    public = ROOT / "public"
+    if public.is_dir():
+        shutil.copytree(public, out, dirs_exist_ok=True)
     now = utcnow()
     data = {"offers": offers, "last_refresh": summary, "refresh_minutes": 60, "bot_enabled": False,
             "static": True, "generated_at": now.isoformat()}
