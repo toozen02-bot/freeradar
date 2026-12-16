@@ -1,19 +1,19 @@
 "use strict";
 
 const PLATFORMS = {
-  epic:      { name: "Epic Games", color: "#424242" },
-  steam:     { name: "Steam",      color: "#1976d2" },
-  gog:       { name: "GOG",        color: "#7b1fa2" },
-  itch:      { name: "itch.io",    color: "#e53935" },
-  indiegala: { name: "IndieGala",  color: "#ef6c00" },
-  other:     { name: "Інші",       color: "#00897b" },
+  epic:      { name: "Epic Games", color: "#8b8fa8" },
+  steam:     { name: "Steam",      color: "#2cb1ff" },
+  gog:       { name: "GOG",        color: "#b16cff" },
+  itch:      { name: "itch.io",    color: "#ff5c7a" },
+  indiegala: { name: "IndieGala",  color: "#ff8e3c" },
+  other:     { name: "Інші",       color: "#2ee6a6" },
   // розділ «Промокоди»
-  loot:      { name: "Ігровий лут", color: "#d81b60" },
-  shop:      { name: "Магазини",    color: "#ffa000" },
-  ai:        { name: "Офіційні тарифи", color: "#00acc1" },
-  software:  { name: "Програми",    color: "#43a047" },
-  referral:  { name: "Реферальні посилання", color: "#5e35b1" },
-  web:       { name: "Знайдено в мережі",    color: "#f4511e" },
+  loot:      { name: "Ігровий лут", color: "#ff4fa3" },
+  shop:      { name: "Магазини",    color: "#ffc94d" },
+  ai:        { name: "Офіційні тарифи", color: "#22d3ee" },
+  software:  { name: "Програми",    color: "#4ade80" },
+  referral:  { name: "Реферальні посилання", color: "#7f5af0" },
+  web:       { name: "Знайдено в мережі",    color: "#ff6a5c" },
 };
 const KIND = { game: "Гра", dlc: "DLC", loot: "Ігровий лут", beta: "Бета-доступ",
                coupon: "Промокод магазину", deal: "Акції магазину", free_tier: "Безкоштовний тариф",
@@ -532,20 +532,16 @@ function checkNew() {
 }
 syncNotifyBtn();
 
-// ---------- ефект хвилі (ripple), як у Material Design 2016 ----------
-const RIPPLE = ".btn-claim, .fab, .tab, .chip, .toggle, .copy, .vote, .qbtn, .icon-btn";
-document.addEventListener("pointerdown", (e) => {
-  const el = e.target.closest(RIPPLE);
-  if (!el || el.disabled) return;
-  el.classList.add("ripple-host");
-  const r = el.getBoundingClientRect();
-  const size = Math.max(r.width, r.height);
-  const wave = document.createElement("span");
-  wave.className = "ripple";
-  Object.assign(wave.style, { width: `${size}px`, height: `${size}px`,
-    left: `${e.clientX - r.left - size / 2}px`, top: `${e.clientY - r.top - size / 2}px` });
-  el.append(wave);
-  wave.addEventListener("animationend", () => wave.remove());
+// ---------- світла / темна тема ----------
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  localStorage.setItem("fr_theme", t);
+  document.querySelector('meta[name="theme-color"]').content = t === "light" ? "#ffffff" : "#13112b";
+}
+$("themeBtn").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  setTheme(next);
+  toast(next === "light" ? "Світла тема" : "Темна тема");
 });
 
 setInterval(tick, 1000);
