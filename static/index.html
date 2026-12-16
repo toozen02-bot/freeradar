@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#303f9f">
+  <title>FreeRadar — перевірені безкоштовні ігри</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%233f51b5'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ff4081'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Верхня панель (App Bar) -->
+  <header class="topbar">
+    <a class="logo" href="/">
+      <span class="logo-mark" aria-hidden="true"><span class="sweep"></span><span class="dot"></span></span>
+      <span>FreeRadar</span>
+    </a>
+    <div class="topbar-right">
+      <span class="updated" id="updated">Завантаження…</span>
+      <button class="icon-btn" id="notifyBtn" type="button" title="Сповіщення про нові роздачі">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Розширена кольорова шапка -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow"><span class="pulse"></span> Сканування офіційних магазинів щогодини</p>
+      <h1>Безкоштовні ігри та промокоди,<br>які справді працюють</h1>
+      <p class="lead">Ігри, ігровий лут, програми, акції ROZETKA, Prom, AliExpress, Temu, коди Glovo, Bolt, MEGOGO і тарифи ШІ-сервісів. Тільки офіційні сайти та перевірені партнери. Кожне посилання проходить перевірку домену, редиректів і доступності.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="stats">
+      <div class="stat"><span class="stat-icon" style="--i:#4caf50">🎮</span><div><span class="stat-num" id="statActive">0</span><span class="stat-label">безкоштовних ігор зараз</span></div></div>
+      <div class="stat"><span class="stat-icon" style="--i:#3f51b5">$</span><div><span class="stat-num" id="statWorth">$0</span><span class="stat-label">загальна вартість ігор</span></div></div>
+      <div class="stat"><span class="stat-icon" style="--i:#ff4081">%</span><div><span class="stat-num" id="statCodes">0</span><span class="stat-label">промокодів, програм і тарифів</span></div></div>
+      <div class="stat"><span class="stat-icon" style="--i:#ff9800">!</span><div><span class="stat-num" id="statRejected">0</span><span class="stat-label">підозрілих відкинуто</span></div></div>
+    </section>
+
+    <section class="controls" aria-label="Фільтри">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="active" role="tab" type="button">Ігри <span class="count" id="tabActiveCount">0</span></button>
+        <button class="tab" data-tab="upcoming" role="tab" type="button">Скоро <span class="count" id="tabUpcomingCount">0</span></button>
+        <button class="tab" data-tab="codes" role="tab" type="button">Промокоди <span class="count" id="tabCodesCount">0</span></button>
+        <button class="tab" data-tab="ai" role="tab" type="button">ШІ <span class="count" id="tabAiCount">0</span></button>
+        <button class="tab" data-tab="software" role="tab" type="button">Програми <span class="count" id="tabSoftCount">0</span></button>
+      </div>
+      <div class="filters">
+        <div class="chips" id="chips"></div>
+        <div class="tools">
+          <button class="toggle" id="favBtn" type="button" aria-pressed="false">★ Обране</button>
+          <button class="toggle" id="hideBtn" type="button" aria-pressed="false">Сховати забране</button>
+          <label class="search">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input id="search" type="search" placeholder="Пошук…" autocomplete="off">
+          </label>
+          <select id="sort" aria-label="Сортування">
+            <option value="ending">Скоро закінчуються</option>
+            <option value="reliable">Найнадійніші</option>
+            <option value="worth">Найдорожчі</option>
+            <option value="new">Нові</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="webstats" id="webstats" hidden></section>
+    <section class="grid" id="grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="sources" id="sources"></div>
+      <p>Дані: Epic Games Store, Steam, GOG, <a href="https://www.gamerpower.com" target="_blank" rel="noopener noreferrer">GamerPower.com</a>, Giveaway of the Day, SharewareOnSale, Google News, Hacker News, Lemmy, Admitad та офіційні сайти магазинів і сервісів.
+        FreeRadar не просить логінів, паролів чи даних картки. Вводьте коди й дані оплати лише на сайті самого магазину.
+        Умови акцій і тарифів можуть змінитися: перевіряйте їх на сторінці перед оплатою.</p>
+    </div>
+  </footer>
+
+  <!-- Плаваюча кнопка дії (FAB) -->
+  <button class="fab" id="refreshBtn" type="button" title="Оновити зараз">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+    <span class="sr">Оновити</span>
+  </button>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

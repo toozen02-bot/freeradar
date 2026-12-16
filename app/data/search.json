@@ -1,0 +1,405 @@
+{
+ "_comment": "Що шукати в мережі. aliases — як сервіс згадують у текстах; domains — офіційні домени (лише на них приймаються реферальні посилання); referral_paths — шляхи, які вважаються запрошенням/реферальним посиланням; queries — пошукові запити; note — попередження, яке показується на картці реферального посилання. exclude — фрази однойменних брендів, які відсіюються (біржа Gemini тощо).",
+ "services": [
+  {
+   "name": "Claude",
+   "category": "ai",
+   "aliases": [
+    "claude",
+    "anthropic"
+   ],
+   "domains": [
+    "claude.ai",
+    "claude.com"
+   ],
+   "home": "https://claude.com/pricing",
+   "referral_paths": [
+    "/referral/",
+    "/invite/",
+    "/guest-pass",
+    "/redeem"
+   ],
+   "queries": [
+    "Claude promo code",
+    "Claude guest pass",
+    "Claude Pro free trial",
+    "Claude промокод"
+   ],
+   "note": "Гостьовий пропуск Claude дає 7 днів Pro лише тим, хто ніколи не мав платної підписки чи пробного періоду Claude. За правилами Anthropic пропуски не можна продавати чи публікувати відкрито, тож знайдене посилання може бути вже використане або анульоване.",
+   "exclude": [
+    "claude monet",
+    "van damme",
+    "claude debussy"
+   ]
+  },
+  {
+   "name": "ChatGPT",
+   "category": "ai",
+   "aliases": [
+    "chatgpt",
+    "chat gpt",
+    "openai"
+   ],
+   "domains": [
+    "chatgpt.com",
+    "openai.com"
+   ],
+   "home": "https://chatgpt.com/pricing",
+   "referral_paths": [
+    "/invite",
+    "/referral",
+    "/promo",
+    "/redeem",
+    "/gift"
+   ],
+   "queries": [
+    "ChatGPT Plus promo code",
+    "ChatGPT Plus free trial invite",
+    "ChatGPT промокод"
+   ],
+   "note": "Запрошення ChatGPT особисті й мають обмежену кількість активацій. Умови показуються на сторінці OpenAI перед оплатою."
+  },
+  {
+   "name": "Gemini",
+   "category": "ai",
+   "aliases": [
+    "gemini",
+    "google ai pro",
+    "google one ai"
+   ],
+   "domains": [
+    "gemini.google.com",
+    "one.google.com",
+    "g.co"
+   ],
+   "home": "https://gemini.google.com/",
+   "referral_paths": [
+    "/referral",
+    "/invite",
+    "/offer",
+    "/redeem",
+    "/join",
+    "/g1/"
+   ],
+   "queries": [
+    "Gemini Pro promo code",
+    "Google AI Pro free trial offer",
+    "Gemini промокод"
+   ],
+   "note": "Пропозиції Google AI прив'язані до акаунта й регіону. Умови пробного періоду видно на сторінці Google перед підтвердженням.",
+   "exclude": [
+    "gemini predictions",
+    "gemini exchange",
+    "gemini crypto",
+    "gemini credit card",
+    "gemini trust",
+    "bitcoin",
+    "horoscope",
+    "zodiac",
+    "gemini space"
+   ]
+  },
+  {
+   "name": "Perplexity",
+   "category": "ai",
+   "aliases": [
+    "perplexity"
+   ],
+   "domains": [
+    "perplexity.ai"
+   ],
+   "home": "https://www.perplexity.ai/pro",
+   "referral_paths": [
+    "/referrals/",
+    "/pro?referral",
+    "/join/"
+   ],
+   "queries": [
+    "Perplexity Pro promo code",
+    "Perplexity Pro free"
+   ],
+   "note": "Реферальні посилання Perplexity особисті; умови показуються на сторінці перед оплатою."
+  },
+  {
+   "name": "Midjourney",
+   "category": "ai",
+   "aliases": [
+    "midjourney"
+   ],
+   "domains": [
+    "midjourney.com"
+   ],
+   "home": "https://www.midjourney.com/",
+   "referral_paths": [],
+   "queries": [
+    "Midjourney promo code"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Grok",
+   "category": "ai",
+   "aliases": [
+    "grok",
+    "supergrok"
+   ],
+   "domains": [
+    "grok.com",
+    "x.ai"
+   ],
+   "home": "https://grok.com/",
+   "referral_paths": [
+    "/invite",
+    "/referral"
+   ],
+   "queries": [
+    "SuperGrok promo code",
+    "Grok free trial"
+   ],
+   "note": "",
+   "exclude": [
+    "grokking"
+   ]
+  },
+  {
+   "name": "ROZETKA",
+   "category": "shop",
+   "aliases": [
+    "rozetka",
+    "розетка"
+   ],
+   "domains": [
+    "rozetka.com.ua"
+   ],
+   "home": "https://rozetka.com.ua/ua/news-articles-promotions/promotions/",
+   "referral_paths": [],
+   "queries": [
+    "Rozetka промокод"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Prom.ua",
+   "category": "shop",
+   "aliases": [
+    "prom.ua",
+    "пром.юа"
+   ],
+   "domains": [
+    "prom.ua"
+   ],
+   "home": "https://prom.ua/ua/",
+   "referral_paths": [],
+   "queries": [
+    "Prom.ua промокод"
+   ],
+   "note": ""
+  },
+  {
+   "name": "AliExpress",
+   "category": "shop",
+   "aliases": [
+    "aliexpress",
+    "аліекспрес",
+    "алиэкспресс"
+   ],
+   "domains": [
+    "aliexpress.com"
+   ],
+   "home": "https://www.aliexpress.com/",
+   "referral_paths": [],
+   "queries": [
+    "AliExpress промокод",
+    "AliExpress promo code"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Temu",
+   "category": "shop",
+   "aliases": [
+    "temu",
+    "тему"
+   ],
+   "domains": [
+    "temu.com"
+   ],
+   "home": "https://www.temu.com/ua",
+   "referral_paths": [],
+   "queries": [
+    "Temu промокод",
+    "Temu promo code"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Glovo",
+   "category": "service",
+   "aliases": [
+    "glovo",
+    "глово"
+   ],
+   "domains": [
+    "glovoapp.com"
+   ],
+   "home": "https://glovoapp.com/uk/ua",
+   "referral_paths": [
+    "/invite",
+    "/referral"
+   ],
+   "queries": [
+    "Glovo промокод",
+    "Glovo promo code Ukraine"
+   ],
+   "note": "Промокоди Glovo зазвичай діють лише для нових користувачів або на першу доставку."
+  },
+  {
+   "name": "Bolt",
+   "category": "service",
+   "aliases": [
+    "bolt food",
+    "bolt промокод",
+    "bolt taxi",
+    "болт"
+   ],
+   "exclude": [
+    "bolt.new",
+    "usain"
+   ],
+   "domains": [
+    "bolt.eu"
+   ],
+   "home": "https://bolt.eu/uk-ua/",
+   "referral_paths": [
+    "/invite",
+    "/referral"
+   ],
+   "queries": [
+    "Bolt промокод Україна",
+    "Bolt Food промокод"
+   ],
+   "note": "Коди Bolt прив'язані до міста й типу поїздки чи доставки."
+  },
+  {
+   "name": "Uklon",
+   "category": "service",
+   "aliases": [
+    "uklon",
+    "уклон"
+   ],
+   "domains": [
+    "uklon.com.ua"
+   ],
+   "home": "https://uklon.com.ua/",
+   "referral_paths": [
+    "/invite",
+    "/referral"
+   ],
+   "queries": [
+    "Uklon промокод"
+   ],
+   "note": ""
+  },
+  {
+   "name": "MEGOGO",
+   "category": "service",
+   "aliases": [
+    "megogo",
+    "мегого"
+   ],
+   "domains": [
+    "megogo.net"
+   ],
+   "home": "https://megogo.net/ua",
+   "referral_paths": [
+    "/promo",
+    "/activate"
+   ],
+   "queries": [
+    "MEGOGO промокод",
+    "MEGOGO безкоштовна підписка"
+   ],
+   "note": "Промокоди MEGOGO вводяться в розділі активації на офіційному сайті."
+  },
+  {
+   "name": "Sweet.tv",
+   "category": "service",
+   "aliases": [
+    "sweet.tv",
+    "світ тв",
+    "sweet tv"
+   ],
+   "domains": [
+    "sweet.tv"
+   ],
+   "home": "https://sweet.tv/",
+   "referral_paths": [
+    "/promo"
+   ],
+   "queries": [
+    "Sweet.tv промокод"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Spotify",
+   "category": "service",
+   "aliases": [
+    "spotify"
+   ],
+   "domains": [
+    "spotify.com"
+   ],
+   "home": "https://www.spotify.com/ua-uk/premium/",
+   "referral_paths": [
+    "/family/join",
+    "/purchase/offer"
+   ],
+   "queries": [
+    "Spotify Premium free trial",
+    "Spotify Premium безкоштовно"
+   ],
+   "note": "Запрошення в сімейну підписку Spotify вимагає жити за однією адресою з власником."
+  },
+  {
+   "name": "YouTube Premium",
+   "category": "service",
+   "aliases": [
+    "youtube premium",
+    "ютуб преміум"
+   ],
+   "domains": [
+    "youtube.com"
+   ],
+   "home": "https://www.youtube.com/premium",
+   "referral_paths": [
+    "/premium/"
+   ],
+   "queries": [
+    "YouTube Premium free trial",
+    "YouTube Premium безкоштовно"
+   ],
+   "note": ""
+  },
+  {
+   "name": "Duolingo",
+   "category": "service",
+   "aliases": [
+    "duolingo",
+    "дуолінго"
+   ],
+   "domains": [
+    "duolingo.com"
+   ],
+   "home": "https://www.duolingo.com/super",
+   "referral_paths": [
+    "/referral",
+    "/invite"
+   ],
+   "queries": [
+    "Duolingo Super free trial"
+   ],
+   "note": ""
+  }
+ ]
+}
