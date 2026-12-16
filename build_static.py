@@ -42,7 +42,7 @@ from app.models import utcnow  # noqa: E402
 from app.service import refresh  # noqa: E402
 
 PRIVATE_FIELDS = {"expected_domain", "allow_any", "trust_hint"}
-TITLE = "FreeRadar — безкоштовні ігри Epic і Steam, промокоди та знижки, ШІ безкоштовно"
+TITLE = "FREEradar — безкоштовні ігри Epic і Steam, промокоди та знижки, ШІ безкоштовно"
 DESCRIPTION = ("Перевірені безкоштовні ігри Epic Games, Steam, GOG, ігрові промокоди й лут, безкоштовні програми, "
                "акції ROZETKA, Prom, AliExpress, Temu, коди Glovo, Bolt, MEGOGO та безкоштовні тарифи ChatGPT, "
                "Claude, Gemini. Оновлення щогодини, лише офіційні сайти.")
@@ -115,6 +115,9 @@ def build_html(template: str, offers: list[dict], site_url: str, verification: s
         f'<meta name="description" content="{_e(DESCRIPTION)}">',
         '<meta name="robots" content="index, follow">',
         '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="FREEradar">',
+        '<meta name="application-name" content="FREEradar">',
+        '<meta name="apple-mobile-web-app-title" content="FREEradar">',
         f'<meta property="og:title" content="{_e(TITLE)}">',
         f'<meta property="og:description" content="{_e(DESCRIPTION)}">',
         '<meta property="og:locale" content="uk_UA">',
@@ -123,12 +126,13 @@ def build_html(template: str, offers: list[dict], site_url: str, verification: s
         head += [f'<link rel="canonical" href="{_e(site_url)}">', f'<meta property="og:url" content="{_e(site_url)}">']
     if verification:
         head.append(f'<meta name="google-site-verification" content="{_e(verification)}">')
-    ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "FreeRadar",
+    ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "FREEradar",
+          "alternateName": ["FREE radar", "FreeRadar", "Фрірадар"],
           "description": DESCRIPTION, "inLanguage": "uk", **({"url": site_url} if site_url else {})}
     head.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
                 + "</script>")
     page = page.replace(
-        "<title>FreeRadar — перевірені безкоштовні ігри</title>",
+        "<title>FREEradar — перевірені безкоштовні ігри</title>",
         f"<title>{_e(TITLE)}</title>\n  " + "\n  ".join(head))
     page = page.replace('<section class="grid" id="grid" aria-live="polite"></section>',
                         f'<section class="grid" id="grid" aria-live="polite">\n{prerender(offers)}\n</section>')

@@ -40,7 +40,7 @@ BUTTON_TO_CMD = {"🎮 Ігри": "/games", "⏳ Скоро": "/soon", "🎁 П�
                  "💾 Програми": "/software", "🔔 Підписатися": "/subscribe", "🔕 Відписатися": "/unsubscribe"}
 
 HELP = (
-    "<b>FreeRadar</b> — перевірені безкоштовні ігри, промокоди та програми.\n\n"
+    "<b>FREEradar</b> — перевірені безкоштовні ігри, промокоди та програми.\n\n"
     "/games — безкоштовні ігри зараз\n"
     "/soon — скоро стануть безкоштовними\n"
     "/codes — ігрові промокоди та лут\n"
@@ -97,7 +97,7 @@ def format_list(key: str, offers: list[dict]) -> str:
     if not items:
         return f"<b>{title}</b>\n\nЗараз нічого немає. Підпишіться (/subscribe), щоб не пропустити."
     body = "\n\n".join(format_offer(o) for o in items[:MAX_ITEMS])
-    more = f"\n\n…і ще {len(items) - MAX_ITEMS}. Усе — у програмі FreeRadar." if len(items) > MAX_ITEMS else ""
+    more = f"\n\n…і ще {len(items) - MAX_ITEMS}. Усе — у програмі FREEradar." if len(items) > MAX_ITEMS else ""
     return f"<b>{title}</b> ({len(items)})\n\n{body}{more}"
 
 

@@ -524,7 +524,7 @@ function checkNew() {
   const fresh = state.offers.filter((o) => !seen.has(o.id) && NOTIFY_KINDS.has(o.kind) && o.status !== "upcoming");
   localStorage.setItem("fr_seen", JSON.stringify(state.offers.map((o) => o.id)));
   if (!seen.size || !fresh.length || !notifyOn()) return; // перший візит — лише запам'ятовуємо
-  const n = new Notification(`FreeRadar: ${fresh.length} ${plural(fresh.length, "нова роздача", "нові роздачі", "нових роздач")}`, {
+  const n = new Notification(`FREEradar: ${fresh.length} ${plural(fresh.length, "нова роздача", "нові роздачі", "нових роздач")}`, {
     body: fresh.slice(0, 4).map((o) => "• " + o.title).join("\n"),
     tag: "freeradar-new",
   });
